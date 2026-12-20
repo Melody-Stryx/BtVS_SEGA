@@ -1,0 +1,49 @@
+#ifndef EVENT_DATA_H
+#define EVENT_DATA_H
+
+#include "world.h"
+
+/* World facts. Each event checks prerequisites and applies persistent results. */
+#define FLAG_MET_GILES          ((WorldFlags)0x0001)
+#define FLAG_MET_WILLOW         ((WorldFlags)0x0002)
+#define FLAG_MET_XANDER         ((WorldFlags)0x0004)
+#define FLAG_FOUND_OCCULT_CLUE  ((WorldFlags)0x0008)
+#define FLAG_VAMPIRE_THREAT     ((WorldFlags)0x0010)
+#define FLAG_HARVEST_STARTED    ((WorldFlags)0x0020)
+#define FLAG_HARVEST_STOPPED    ((WorldFlags)0x0040)
+
+#define EVENT_FLAG_NONE 0
+
+typedef struct {
+  unsigned char id;
+  WorldFlags requires_all;
+  WorldFlags requires_none;
+  WorldFlags sets;
+  unsigned char location;
+} WorldEvent;
+
+enum {
+  EVENT_MEET_GILES = 0,
+  EVENT_MEET_WILLOW,
+  EVENT_MEET_XANDER,
+  EVENT_FIND_OCCULT_CLUE,
+  EVENT_VAMPIRE_THREAT,
+  EVENT_HARVEST_BEGINS,
+  EVENT_HARVEST_RESOLVED,
+  WORLD_EVENT_COUNT
+};
+
+/* This is a starter event chain, not a complete episode script.
+ * Events are data, not level transitions.
+ */
+static const WorldEvent WORLD_EVENTS[WORLD_EVENT_COUNT] = {
+  { EVENT_MEET_GILES, EVENT_FLAG_NONE, FLAG_MET_GILES, FLAG_MET_GILES, LOC_LIBRARY },
+  { EVENT_MEET_WILLOW, EVENT_FLAG_NONE, FLAG_MET_WILLOW, FLAG_MET_WILLOW, LOC_SUNNYDALE_HIGH },
+  { EVENT_MEET_XANDER, EVENT_FLAG_NONE, FLAG_MET_XANDER, FLAG_MET_XANDER, LOC_SUNNYDALE_HIGH },
+  { EVENT_FIND_OCCULT_CLUE, FLAG_MET_GILES, FLAG_FOUND_OCCULT_CLUE, FLAG_FOUND_OCCULT_CLUE, LOC_LIBRARY },
+  { EVENT_VAMPIRE_THREAT, FLAG_FOUND_OCCULT_CLUE, FLAG_VAMPIRE_THREAT, FLAG_VAMPIRE_THREAT, LOC_CEMETERY },
+  { EVENT_HARVEST_BEGINS, FLAG_VAMPIRE_THREAT, FLAG_HARVEST_STARTED, FLAG_HARVEST_STARTED, LOC_HELLMOUTH },
+  { EVENT_HARVEST_RESOLVED, FLAG_HARVEST_STARTED, FLAG_HARVEST_STOPPED, FLAG_HARVEST_STOPPED, LOC_HELLMOUTH }
+};
+
+#endif
