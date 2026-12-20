@@ -33,8 +33,10 @@ static void setup_dream_video(void) {
   cv_set_screen_active(false);
   cvu_vmemset(0, 0, 0x4000);
   cv_set_screen_mode(CV_SCREENMODE_BITMAP);
-  cv_set_character_pattern_t(PATTERN);
-  cv_set_color_table(COLOR);
+  /* Graphics II requires the full 8 KB pattern and color address masks.
+   * Without them, the VDP repeats the tables and the montage becomes corrupt. */
+  cv_set_character_pattern_t(PATTERN | 0x1fff);
+  cv_set_color_table(COLOR | 0x1fff);
   cv_set_image_table(IMAGE);
   cvu_memtovmemcpy(IMAGE, DREAM_IMAGE, 768);
   cv_set_screen_active(true);
