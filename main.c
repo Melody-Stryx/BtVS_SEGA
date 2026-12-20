@@ -184,18 +184,11 @@ static void update_input(void) {
   }
 }
 void main(void) {
-  vdp_setup();
+  /* Diagnostic baseline: render one known screen and do not depend on VINT.
+   * If this is visible, the previous black screen was in frame synchronization.
+   * If it remains black, the fault is in VDP mode/table/font initialization. */
   draw_title();
-  /* Register after the initial VDP setup, then explicitly enable display. */
-  cv_set_vint_handler(&vint_handler);
-  cv_set_screen_active(true);
-  while (1) {
-    wait_frame_ready();
-    if (current_screen == SCREEN_DREAM) {
-      update_input();
-      if (current_screen == SCREEN_DREAM) update_dream();
-    } else {
-      update_input();
-    }
+  for (;;) {
+    /* Intentionally idle. */
   }
 }
