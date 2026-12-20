@@ -34,11 +34,11 @@ The engine uses fixed-size arrays and compact integer IDs rather than dynamic al
 
 ## Current milestone
 
-Establish the world-state and event foundations before building the map renderer and player movement. The initial event definitions are scaffolding for the opening Sunnydale storyline, not a complete or verified episode implementation.
+Establish the world-state and event foundations before building the map renderer and player movement. The opening prototype now follows the pilot's order: the Sunnydale High teaser, title card, Buffy's nightmare montage, then morning. The nightmare beats are stored separately in `dream_data.h`. The event definitions remain scaffolding, not a complete episode implementation.
 
 ## Next milestones
 
-1. Compile and validate the engine in 8bitworkshop.
+1. Compile and validate the opening sequence in 8bitworkshop.
 2. Build the connected Sunnydale map and location transitions.
 3. Add player movement and collision.
 4. Render people and enemies from world state.
