@@ -11,6 +11,7 @@
 #include <cv_input.h>
 
 #include "common.h"
+#include "episode_data.h"
 //#link "common.c"
 //#link "chr_generic.c"
 
@@ -40,8 +41,7 @@ static void draw_title(void) {
 static void draw_intro(void) {
   clrscr();
   putstringxy(2, 2, "SEASON 1 - EPISODE 1");
-  putstringxy(4, 4, "WELCOME TO THE");
-  putstringxy(10, 5, "HELLMOUTH");
+  putstringxy(4, 4, EPISODES[0].title);
 
   putstringxy(2, 9, "SUNNYDALE, CALIFORNIA");
   putstringxy(2, 12, "A NEW SCHOOL. A NEW");
