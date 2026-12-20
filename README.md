@@ -35,7 +35,7 @@ Sunnydale is a persistent world, not a collection of episode levels.
 
 ## Current milestone
 
-The opening now presents the nightmare as an automatic visual montage: six full-screen pixel-art flashes separated by black frames. It contains no descriptive captions or text overlays. Button 1 can skip the montage. The nightmare is a cinematic sequence, not a playable section. The remaining opening cards are still prototype text screens. Compilation and emulator output have not yet been verified.
+The game now opens directly on Buffy's nightmare: six full-screen pixel-art flashes separated by brief black frames, with no captions or cutaways to scenes outside her perspective. The montage is automatic and non-interactive. The waking scene and PAUSE-button handling are the next opening tasks. Compilation and emulator output have not yet been verified.
 
 ## Next milestones
 
