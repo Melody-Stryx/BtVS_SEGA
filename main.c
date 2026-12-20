@@ -51,8 +51,8 @@ static void draw_title(void) {
   putstringxy(5, 5, "BUFFY THE VAMPIRE");
   putstringxy(10, 7, "SLAYER");
   putstringxy(6, 12, "SEGA MASTER SYSTEM");
-  putstringxy(8, 18, "PRESS BUTTON 1");
-  putstringxy(9, 20, "TO BEGIN");
+  putstringxy(8, 18, "PRESS PAUSE TO PLAY");
+  putstringxy(9, 20, "");
 }
 static void draw_teaser(void) {
   vdp_setup();
@@ -75,7 +75,7 @@ static void draw_teaser(void) {
     putstringxy(2, 15, "A VAMPIRE STRIKES.");
     putstringxy(2, 17, "CUT TO BLACK.");
   }
-  putstringxy(4, 22, "BUTTON 1: CONTINUE");
+  putstringxy(4, 22, "PAUSE: CONTINUE");
 }
 static void draw_credits(void) {
   vdp_setup();
