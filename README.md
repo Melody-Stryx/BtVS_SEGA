@@ -1,37 +1,51 @@
 # Buffy the Vampire Slayer: Sega Master System
 
-An episodic 8-bit action-adventure project targeting the **Sega Master System**.
+An open-world 8-bit action-adventure set in a persistent, interconnected Sunnydale.
 
 ## Development
 
 - IDE: [8bitworkshop](https://8bitworkshop.com/)
-- 8bitworkshop platform: `sms-sms-libcv`
+- Platform: `sms-sms-libcv`
 - Language: C (SDCC + libCV)
-- Display: SMS Mode 4
-- Target hardware: Sega Master System / Mark III
+- Target: Sega Master System / Mark III
 
-Open 8bitworkshop with the Sega Master System platform selected:
+Open [8bitworkshop for Sega Master System](https://8bitworkshop.com/?platform=sms-sms-libcv).
 
-https://8bitworkshop.com/?platform=sms-sms-libcv
+## Core design
 
-Import this repository into the IDE, or add the source files to a new SMS project.
+Sunnydale is a persistent world, not a collection of episode levels.
 
-## Project principles
+- The geography is stable: locations connect and remain part of one world.
+- People change location and availability according to schedules and story state.
+- Enemies and demons inhabit locations, with individual states and respawn rules.
+- Events change persistent world facts and can affect characters, enemies, access and later events.
+- Episodes are chains/graphs of events inside the world. They are not separate game modes.
+- Optional discoveries and activities can coexist with the canonical episode chronology.
 
-- Preserve the television series' episode chronology and canonical story outcomes.
-- Use original game dialogue rather than reproducing television scripts verbatim.
-- Keep episode data separate from engine systems.
-- Build reusable systems for exploration, dialogue, combat, inventory, and episode progression.
-- Design for the Master System's actual tile, sprite, palette, memory, and audio limits.
+## Engine architecture
 
-## Current prototype
+- `main.c`: startup, presentation and main loop
+- `episode_data.h`: episode metadata
+- `world.h` / `world.c`: compact persistent world state, locations, cast, enemy slots and time
+- `event_data.h`: event definitions and world-state flags
+- `events.h` / `events.c`: event prerequisites and triggering
 
-The first milestone is a bootable title / episode-introduction screen using the SMS Mode 4 text layer. Press Button 1 to advance the introduction.
+The engine uses fixed-size arrays and compact integer IDs rather than dynamic allocation, keeping memory use predictable on the Master System.
 
-## Planned structure
+## Current milestone
 
-- `main.c`: startup, title screen, and main loop
-- `episode_data.h`: episode metadata and scene text
-- `README.md`: build notes and project direction
+Establish the world-state and event foundations before building the map renderer and player movement. The initial event definitions are scaffolding for the opening Sunnydale storyline, not a complete or verified episode implementation.
 
-Gameplay systems and graphical assets will be added incrementally and kept modular.
+## Next milestones
+
+1. Compile and validate the engine in 8bitworkshop.
+2. Build the connected Sunnydale map and location transitions.
+3. Add player movement and collision.
+4. Render people and enemies from world state.
+5. Add time progression and character schedules.
+6. Connect episode event chains to interactions, discoveries and consequences.
+7. Add combat, inventory, dialogue, audio and save data.
+
+## Canon and dialogue
+
+Preserve episode chronology, characters and canonical story outcomes. Use original game dialogue rather than reproducing television scripts verbatim.
