@@ -26,6 +26,7 @@ static byte dream_gap = 0;
 static byte dream_finished = 0;
 static volatile byte frame_ready = 0;
 
+static void draw_morning(void);
 void vint_handler(void) { frame_ready = 1; }
 static void wait_vsync(void) { while (!frame_ready) { } frame_ready = 0; }
 
@@ -120,15 +121,17 @@ static void update_dream(void) {
     dream_timer = 0;
     return;
   }
-  if (dream_gap && dream_timer >= DREAM_GAP_FRAMES) {
-    dream_gap = 0;
-    dream_timer = 0;
-    dream_beat++;
-    if (dream_beat >= DREAM_BEAT_COUNT) {
+  if (dream_gap &&
+      dream_timer >= (dream_beat == DREAM_BEAT_COUNT - 1
+                      ? DREAM_END_FRAMES : DREAM_GAP_FRAMES)) {
+    if (dream_beat == DREAM_BEAT_COUNT - 1) {
       dream_finished = 1;
       current_screen = SCREEN_MORNING;
       draw_morning();
     } else {
+      dream_gap = 0;
+      dream_timer = 0;
+      dream_beat++;
       show_dream_frame(dream_beat);
     }
   }
