@@ -28,7 +28,7 @@ static volatile byte frame_ready = 0;
 
 static void draw_morning(void);
 void vint_handler(void) { frame_ready = 1; }
-static void wait_vsync(void) { while (!frame_ready) { } frame_ready = 0; }
+static void wait_frame_ready(void) { while (!frame_ready) { } frame_ready = 0; }
 
 static void draw_title(void) {
   vdp_setup();
@@ -174,7 +174,7 @@ void main(void) {
   cv_set_screen_active(true);
   draw_title();
   while (1) {
-    wait_vsync();
+    wait_frame_ready();
     if (current_screen == SCREEN_DREAM) {
       update_input();
       if (current_screen == SCREEN_DREAM) update_dream();
