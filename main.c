@@ -7,9 +7,18 @@
 #include <cv_input.h>
 #include "common.h"
 #include "episode_data.h"
-#include "dream_data.h"
 #include "dream_art.h"
 //#link "common.c"
+
+/* Keep timing and VRAM addresses local to this translation unit so the
+ * 8bitworkshop single-file compiler cannot lose header-only constants. */
+#ifndef COLOR
+#define COLOR ((const cv_vmemp)0x2000)
+#endif
+#define DREAM_BEAT_COUNT 6
+#define DREAM_BEAT_FRAMES 18
+#define DREAM_GAP_FRAMES 4
+#define DREAM_END_FRAMES 20
 
 #define SCREEN_TITLE 0
 #define SCREEN_TEASER 1
