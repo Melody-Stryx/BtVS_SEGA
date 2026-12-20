@@ -36,8 +36,14 @@ static byte dream_finished = 0;
 static volatile byte frame_ready = 0;
 
 static void draw_morning(void);
+
+/* LibCV calls this once per video frame. Keep the handler minimal. */
 void vint_handler(void) { frame_ready = 1; }
-static void wait_frame_ready(void) { while (!frame_ready) { } frame_ready = 0; }
+
+static void wait_frame_ready(void) {
+  frame_ready = 0;
+  while (!frame_ready) { }
+}
 
 static void draw_title(void) {
   vdp_setup();
@@ -179,9 +185,10 @@ static void update_input(void) {
 }
 void main(void) {
   vdp_setup();
+  draw_title();
+  /* Register after the initial VDP setup, then explicitly enable display. */
   cv_set_vint_handler(&vint_handler);
   cv_set_screen_active(true);
-  draw_title();
   while (1) {
     wait_frame_ready();
     if (current_screen == SCREEN_DREAM) {
