@@ -141,6 +141,9 @@ void vdp_setup(void) {
   cv_set_color_table(COLOR);
   cv_set_image_table(IMAGE);
   cvu_memtovmemcpy(PATTERN, font_patterns, sizeof(font_patterns));
+  /* Standard/TMS text mode needs one foreground/background byte per 8 glyphs.
+   * A cleared VRAM leaves both nibbles at colour 0, making all text invisible. */
+  cvu_vmemset(COLOR, 0xF1, 32);
   set_default_palette();
   cvu_vmemset(IMAGE, ' ', 32 * 24);
   cv_set_screen_active(true);
