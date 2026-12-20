@@ -81,15 +81,25 @@ static void setup_dream_video(void) {
   cv_set_screen_active(true);
 }
 static void show_dream_frame(byte frame) {
+  byte page;
   cv_set_screen_active(false);
-  cvu_memtovmemcpy(PATTERN, DREAM_PATTERN[frame], DREAM_ART_BYTES);
-  cvu_memtovmemcpy(COLOR, DREAM_COLOR[frame], DREAM_ART_BYTES);
+  /* Graphics II has three vertically banked 2 KB pattern/color pages.
+   * Each montage frame stores 64 used tiles per page (512 bytes). */
+  for (page = 0; page < 3; page++) {
+    cvu_memtovmemcpy(PATTERN + page * 0x0800,
+                     DREAM_PATTERN[frame] + page * 512, 512);
+    cvu_memtovmemcpy(COLOR + page * 0x0800,
+                     DREAM_COLOR[frame] + page * 512, 512);
+  }
   cv_set_screen_active(true);
 }
 static void show_dream_black(void) {
+  byte page;
   cv_set_screen_active(false);
-  cvu_vmemset(PATTERN, 0, DREAM_ART_BYTES);
-  cvu_vmemset(COLOR, 0x11, DREAM_ART_BYTES);
+  for (page = 0; page < 3; page++) {
+    cvu_vmemset(PATTERN + page * 0x0800, 0, 512);
+    cvu_vmemset(COLOR + page * 0x0800, 0x11, 512);
+  }
   cv_set_screen_active(true);
 }
 static void start_dream(void) {
@@ -162,7 +172,11 @@ void main(void) {
   draw_title();
   while (1) {
     wait_vsync();
-    if (current_screen == SCREEN_DREAM) update_dream();
-    else update_input();
+    if (current_screen == SCREEN_DREAM) {
+      update_input();
+      if (current_screen == SCREEN_DREAM) update_dream();
+    } else {
+      update_input();
+    }
   }
 }
